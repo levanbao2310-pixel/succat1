@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giới thiệu thành viên nhóm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="#home" class="brand" data-link>SÚC CÁT TEAM</a>
+  <button class="burger" id="burger" aria-label="Mở menu">☰</button>
+  <nav id="menu">
+    <a href="#home" data-link>Trang chủ</a>
+    <a href="#members" data-link>Thành viên</a>
+    <a href="#activities" data-link>Hoạt động</a>
+    <a href="#game" data-link>Mini game</a>
+    <a href="#contact" data-link>Liên hệ</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="hero-inner">
+    <p class="hello">Xin chào, tụi mình là</p>
+    <h2 class="team-name">SÚC CÁT TEAM</h2>
+    <h1>GIỚI THIỆU THÀNH VIÊN NHÓM</h1>
+    <p class="slogan">“TỤI TAO LÀ AE SÚC CÁT, CHỐNG TỤI TAO LÀ COI CHỪNG BANH XÁC”</p>
+    <p class="lead">Chào mừng bạn ghé thăm! Hãy làm quen với từng thành viên, xem bộ ảnh riêng của họ và những khoảnh khắc cả nhóm đã cùng nhau trải qua.</p>
+    <a href="#members" class="btn primary" data-link>Gặp các thành viên</a>
+    <a href="#activities" class="btn ghost" data-link>Xem hoạt động</a>
+    <a href="#game" class="btn ghost" data-link>🎲 Chơi Bầu Cua</a>
+  </div>
+</section>
+
+<section id="members" class="section">
+  <div class="head"><h2>Thành viên</h2><p>Nhấn vào thẻ để xem hồ sơ và bộ sưu tập ảnh riêng.</p></div>
+  <div class="grid" id="memberGrid"></div>
+</section>
+
+<section id="activities" class="section alt">
+  <div class="head"><h2>Hoạt động nhóm</h2><p>Những buổi đi chơi, học tập và ngoại khóa của cả nhóm.</p></div>
+  <form class="panel" id="actForm">
+    <h3>Thêm hoạt động mới</h3>
+    <div class="row">
+      <input name="title" placeholder="Tiêu đề hoạt động" required>
+      <input name="date" type="date" required>
+    </div>
+    <textarea name="desc" rows="2" placeholder="Mô tả ngắn"></textarea>
+    <div class="row">
+      <input name="img" type="file" accept="image/*" aria-label="Ảnh tập thể">
+      <button class="btn primary" type="submit">Đăng hoạt động</button>
+    </div>
+  </form>
+  <div class="acts" id="actList"></div>
+</section>
+
+<section id="game" class="section">
+  <div class="head"><h2>Mini game: Bầu Cua Súc Cát</h2><p>Trò chơi dân gian · Chỉ dùng xu ảo, không dùng tiền thật</p></div>
+  <div class="bc" id="bc">
+    <section class="bc-stats">
+      <div class="bc-stat">💰 Số dư: <b id="balance">100.000</b> xu</div>
+      <div class="bc-stat">🎯 Tổng cược: <b id="totalBet">0</b> xu</div>
+      <button id="btnSound" class="bc-btn small" type="button" title="Bật/tắt âm thanh">🔊 Âm thanh</button>
+    </section>
+
+    <section class="bc-dice">
+      <div class="die" id="die0"></div>
+      <div class="die" id="die1"></div>
+      <div class="die" id="die2"></div>
+    </section>
+    <p id="resultText" class="bc-result">Hãy đặt cược rồi nhấn LẮC!</p>
+
+    <section class="bc-board" id="board"></section>
+
+    <section class="bc-chips">
+      <span>Mức cược:</span>
+      <button class="chip" type="button" data-val="1000">1.000</button>
+      <button class="chip" type="button" data-val="2000">2.000</button>
+      <button class="chip" type="button" data-val="5000">5.000</button>
+      <button class="chip" type="button" data-val="10000">10.000</button>
+    </section>
+
+    <section class="bc-actions">
+      <button id="btnRoll" class="bc-btn big" type="button">🎲 LẮC XÚC XẮC</button>
+      <button id="btnResetBet" class="bc-btn" type="button">↩ ĐẶT LẠI CƯỢC</button>
+      <button id="btnRestart" class="bc-btn danger" type="button">🔄 CHƠI LẠI</button>
+    </section>
+
+    <section class="bc-history">
+      <h3>📜 Lịch sử lượt chơi</h3>
+      <ul id="historyList"><li class="empty">Chưa có lượt chơi nào.</li></ul>
+    </section>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="head"><h2>Liên hệ</h2><p>Muốn kết nối hoặc mời nhóm tham gia một dự án? Hãy nhắn cho tụi mình.</p></div>
+  <div class="contact">
+    <div class="panel"><h3>Thông tin nhóm</h3>
+      <p>Email: <a href="mailto:levanbao2310@gmail.com">levanbao2310@gmail.com</a></p>
+      <p>Điện thoại: 0123456789</p>
+      <p>Địa chỉ: Đồng Tháp</p>
+    </div>
+    <form class="panel" id="contactForm">
+      <h3>Gửi lời nhắn</h3>
+      <input name="n" placeholder="Tên của bạn" required>
+      <textarea name="m" rows="3" placeholder="Nội dung" required></textarea>
+      <button class="btn primary" type="submit">Gửi lời nhắn</button>
+    </form>
+  </div>
+  <p class="center"><button class="btn ghost dark" id="resetAll">Khôi phục dữ liệu mẫu</button></p>
+</section>
+</main>
+
+<footer>© Team SÚC CÁT · Làm bằng HTML, CSS và JavaScript thuần</footer>
+
+<a href="#game" class="gamefab" data-link aria-label="Đến mini game">🎮 Mini game</a>
+<button id="toTop" class="totop" aria-label="Về đầu trang">↑</button>
+<div class="modal" id="modal" aria-hidden="true"><div class="sheet" id="sheet"></div></div>
+<div class="lightbox" id="lightbox"><button id="lbClose" aria-label="Đóng">✕</button><img alt=""><p></p></div>
+<div class="toast" id="toast"></div>
+<div id="banner" class="bc-banner"></div>
+<input type="file" id="picker" accept="image/*" hidden>
+<script src="script.js"></script>
+<script src="game.js"></script>
+<audio src="sound/chvtx.mp3" autoplay muted loop controls></audio>
+</body>
+</html>
